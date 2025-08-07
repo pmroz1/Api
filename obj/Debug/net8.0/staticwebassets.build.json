@@ -1,0 +1,12 @@
+{
+  "Version": 1,
+  "Hash": "FF6B6aeHoaX2uDT4jB2U7ZJp47q2CGsWq+8anpZrovE=",
+  "Source": "StarboundHorizons.Api",
+  "BasePath": "_content/StarboundHorizons.Api",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": [],
+  "Endpoints": []
+}
