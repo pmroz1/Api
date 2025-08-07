@@ -11,7 +11,7 @@ public class GameTickService : BackgroundService
 {
     private readonly IServiceProvider _serviceProvider;
     private readonly ILogger<GameTickService> _logger;
-    private readonly TimeSpan _tickInterval = TimeSpan.FromMinutes(1); // Process every minute
+    private readonly TimeSpan _tickInterval = TimeSpan.FromMinutes(1);
 
     public GameTickService(IServiceProvider serviceProvider, ILogger<GameTickService> logger)
     {
@@ -21,7 +21,6 @@ public class GameTickService : BackgroundService
 
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
     {
-        // Seed database on startup
         using (var scope = _serviceProvider.CreateScope())
         {
             var context = scope.ServiceProvider.GetRequiredService<GameDbContext>();
@@ -50,13 +49,10 @@ public class GameTickService : BackgroundService
         var fleetRepository = scope.ServiceProvider.GetRequiredService<IFleetRepository>();
         var unitOfWork = scope.ServiceProvider.GetRequiredService<IUnitOfWork>();
 
-        // Process resource production
         await ProcessResourceProduction(planetRepository, unitOfWork);
         
-        // Process building completions
         await ProcessBuildingCompletions(planetRepository, unitOfWork);
         
-        // Process fleet arrivals
         await ProcessFleetArrivals(fleetRepository, unitOfWork);
     }
 
@@ -67,10 +63,8 @@ public class GameTickService : BackgroundService
 
         foreach (var planet in allPlanets.Where(p => p.IsColonized))
         {
-            // Calculate time since last update (simplified to 1 minute for this example)
-            var productionMultiplier = 1.0 / 60.0; // 1 minute worth of production
+            var productionMultiplier = 1.0 / 60.0;
 
-            // Update resources based on production rates
             planet.Metal += (long)(planet.MetalProduction * productionMultiplier);
             planet.Crystal += (long)(planet.CrystalProduction * productionMultiplier);
             planet.Deuterium += (long)(planet.DeuteriumProduction * productionMultiplier);
@@ -98,7 +92,6 @@ public class GameTickService : BackgroundService
 
             foreach (var construction in completedConstructions)
             {
-                // Update building level
                 switch (construction.BuildingType)
                 {
                     case Core.Enums.BuildingType.MetalMine:
@@ -162,18 +155,13 @@ public class GameTickService : BackgroundService
         {
             fleet.HasArrived = true;
             
-            // Handle different mission types
             switch (fleet.Mission)
             {
                 case Core.Enums.FleetMissionType.Transport:
-                    // Add resources to destination planet
-                    // This would need the planet repository
                     break;
                 case Core.Enums.FleetMissionType.Attack:
-                    // Process battle
                     break;
                 case Core.Enums.FleetMissionType.Espionage:
-                    // Generate espionage report
                     break;
             }
 
@@ -202,7 +190,7 @@ public class GameTickService : BackgroundService
     private static int CalculateEnergyProduction(int solarPlantLevel, int fusionReactorLevel)
     {
         var solarProduction = 20 * solarPlantLevel * Math.Pow(1.1, solarPlantLevel);
-        var fusionProduction = 30 * fusionReactorLevel * Math.Pow(1.05 + 0.01 * 1, fusionReactorLevel); // 1 = energy tech level
+    var fusionProduction = 30 * fusionReactorLevel * Math.Pow(1.05 + 0.01 * 1, fusionReactorLevel);
         return (int)(solarProduction + fusionProduction);
     }
 }
